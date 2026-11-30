@@ -180,6 +180,10 @@
         "legal_actions": {
           "type": "boolean",
           "description": "The game lists its legal moves (observation legal_actions) and performs them with CHOOSE. Absent means it doesn't."
+        },
+        "named_places": {
+          "type": "boolean",
+          "description": "The game answers QUERY named_places with the places it names, such as markers. Absent means it doesn't."
         }
       },
       "required": [

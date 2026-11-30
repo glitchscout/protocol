@@ -34,7 +34,8 @@
             "raycast",
             "line_of_sight",
             "find_entities",
-            "is_on_screen"
+            "is_on_screen",
+            "named_places"
           ]
         },
         "result": {
@@ -155,6 +156,22 @@
             "properties": {
               "result": {
                 "$ref": "#/$defs/result_is_on_screen"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "named_places"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/$defs/result_named_places"
               }
             }
           }
@@ -317,6 +334,36 @@
       },
       "required": [
         "on_screen"
+      ],
+      "additionalProperties": false
+    },
+    "result_named_places": {
+      "type": "object",
+      "description": "Each named place in the current scene and where it is. A name that is also an entity's id is the spot to stand at for that entity.",
+      "properties": {
+        "places": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "position": {
+                "$ref": "../common.schema.json#/$defs/vec3"
+              }
+            },
+            "required": [
+              "name",
+              "position"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "places"
       ],
       "additionalProperties": false
     }
