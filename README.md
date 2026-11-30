@@ -98,6 +98,15 @@ An observation's `ui_elements` describe the game's UI the same way in every engi
 [fixtures/valid/OBSERVATION/ui-labels.json](fixtures/valid/OBSERVATION/ui-labels.json) has a labelled slider,
 text field and dropdown.
 
+## World names
+
+An interactable, threat or entity may carry a `name`: what a player reads for it, as the game shows it, such as an
+NPC's name (`Arun`), a shop's sign or an item's label. It is optional and needn't be unique or stable across builds;
+`id` stays the stable handle. A test can name the thing by its `name` (`talks to "Arun"`), so an SDK should send it
+where the game has a name a player sees, and never the engine's node name. An SDK that has none leaves it out.
+[fixtures/valid/OBSERVATION/world-names.json](fixtures/valid/OBSERVATION/world-names.json) has a named NPC, threat
+and entity.
+
 ## Binary frames
 
 Screenshots and live-view frames are WebSocket binary messages: a 64-byte little-endian header plus
