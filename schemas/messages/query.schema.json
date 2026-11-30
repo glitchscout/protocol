@@ -30,7 +30,8 @@
             "raycast",
             "line_of_sight",
             "find_entities",
-            "is_on_screen"
+            "is_on_screen",
+            "named_places"
           ]
         },
         "params": {
@@ -151,6 +152,22 @@
             "properties": {
               "params": {
                 "$ref": "#/$defs/params_is_on_screen"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "named_places"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "$ref": "#/$defs/params_named_places"
               }
             }
           }
@@ -316,6 +333,21 @@
       "additionalProperties": false,
       "minProperties": 1,
       "maxProperties": 1
+    },
+    "params_named_places": {
+      "type": "object",
+      "description": "The places the game names, such as markers that say where the player should stand. With names, only those; a name the game doesn't have is left out of the reply.",
+      "properties": {
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

@@ -1,0 +1,54 @@
+{
+  "protocol": "glitchscout/1",
+  "message_type": "OBSERVATION",
+  "id": "00000007-0000-4000-8000-000000000007",
+  "reply_to": "00000004-0000-4000-8000-000000000004",
+  "session": "s-1",
+  "tick_frame": 14052,
+  "ts": 1761264000.25,
+  "payload": {
+    "player": {
+      "position": {
+        "x": 10.5,
+        "y": 0,
+        "z": -4.2
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "health": 100,
+      "state_flags": [
+        "is_grounded"
+      ],
+      "scene": "res://levels/village.tscn"
+    },
+    "entities": [
+      {
+        "id": "village_exit_east",
+        "type": "exit",
+        "position": {
+          "x": 2490,
+          "y": 164,
+          "z": 0
+        },
+        "distance": 12.4,
+        "properties": {
+          "to": "tutorial_stealth"
+        }
+      },
+      {
+        "id": "crate_1",
+        "type": "crate",
+        "position": {
+          "x": 14,
+          "y": 0,
+          "z": -4
+        },
+        "distance": 3.5
+      }
+    ],
+    "truncated": false
+  }
+}
