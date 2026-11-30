@@ -115,16 +115,40 @@ and entity.
 
 ## World types
 
-A thing in the game world (an observation's `entities`) can report any `type`: games are open-ended, and a type
-the protocol doesn't list is still valid. The standard world types have a shared meaning, so a tool can act on
-them in every engine (`protocol.WorldTypes` in Go):
+A thing in the game world (an observation's `entities` and `interactables`) can report any `type`: games are
+open-ended, and a type the protocol doesn't list is still valid. The standard world types have a shared meaning, so
+a tool can act on them in every engine (`protocol.WorldTypes` and `protocol.WorldTypeInfo` in Go):
 
-| Type | What it is | Properties |
-|---|---|---|
-| `exit` | leaves the scene for another when the player reaches it | `to`: the destination scene's id, the name a `load_scene` command takes |
+| Type | What it is | States | Properties | What a player does |
+|---|---|---|---|---|
+| `exit` | leaves the scene for another when the player reaches it | | `to` (required): the destination scene's id, the name a `load_scene` command takes | goes to it |
+| `door` | lets the player through once open | `open`, `closed`, `locked` | | goes to it, interacts to open it |
+| `pickup` | an item the player collects, usually by touching it | | `item`: the inventory item it gives | goes to it, collects it |
+| `npc` | a character the player talks to | | | goes to it, interacts to talk |
+| `container` | opened to take what is inside, such as a chest or a crate | `open`, `closed`, `locked` | | goes to it, interacts to open it |
+| `switch` | turned on or off to change something else, such as a lever or a wall button | `on`, `off` | | goes to it, interacts to toggle it |
+| `checkpoint` | saves progress or moves the respawn point when the player reaches it | | | goes to it |
+
+States are an interactable's `state` and properties an entity's `properties`. Only an exit's `to` is required: an
+exit without it is a conformance violation. The others are what a game usually reports, and a game may report
+other states and properties too. A thing that can be operated is usually an interactable (a door with
+`required_action`, a pickup with `affordance: "collect"`); one that is only reached, such as an exit, an entity.
 
 A locator matches an exit by its destination as `type=exit prop.to='tutorial_stealth'`.
-[fixtures/valid/OBSERVATION/exit.json](fixtures/valid/OBSERVATION/exit.json) reports one.
+[fixtures/valid/OBSERVATION/exit.json](fixtures/valid/OBSERVATION/exit.json) reports one, and
+[fixtures/valid/OBSERVATION/world-types.json](fixtures/valid/OBSERVATION/world-types.json) reports each type.
+
+**The game's own types.** `manifest.world_types` describes the types a game reports that aren't standard, keyed by
+the type: what it `means` (required), and optionally the standard type it behaves `like`, its `states` and its
+`properties`. A tool treats a type that is `like` a standard one as that type (a `portal` like `exit` arrives when the
+scene changes), while a locator still matches the game's own name (`type=portal`).
+
+```json
+"world_types": {
+  "portal": {"means": "teleports the player to another level", "like": "exit", "states": ["charging", "active"]},
+  "shrine": {"means": "a save point that also heals", "like": "checkpoint"}
+}
+```
 
 ## Binary frames
 
@@ -167,8 +191,9 @@ rather than over the network.
 
 `protocol.UITypes` lists the standard UI element types, with a constant for each (`protocol.UIButton`, …)
 and `protocol.UIInteractiveTypes` for the ones a player operates.
-`protocol.WorldTypes` lists the standard world types (`protocol.WorldExit`, …), and `protocol.ExitTo` is the property
-an exit names its destination by.
+`protocol.WorldTypes` lists the standard world types (`protocol.WorldExit`, …), `protocol.WorldTypeInfo` (or
+`protocol.World(typ)`) says what each means, reports and is used for, and `protocol.ExitTo` is the property an exit
+names its destination by.
 
 `protocol.Compiler(protocol.FS)` returns a `santhosh-tekuri/jsonschema` compiler with every schema registered.
 

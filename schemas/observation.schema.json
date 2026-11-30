@@ -106,7 +106,17 @@
         },
         "type": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "What the thing is. Any type may be reported; the standard world types (examples) have a shared meaning that tools act on: exit (leaves the scene for another when the player reaches it; properties.to names that scene's id), door (lets the player through once open; state open, closed or locked), pickup (an item the player collects; properties.item names it), npc (a character the player talks to), container (opened to take what is inside; state open, closed or locked), switch (turned on or off to change something else; state on or off) and checkpoint (saves progress or moves the respawn point when reached). A game can describe its own types in the manifest's world_types.",
+          "examples": [
+            "exit",
+            "door",
+            "pickup",
+            "npc",
+            "container",
+            "switch",
+            "checkpoint"
+          ]
         },
         "name": {
           "$ref": "common.schema.json#/$defs/display_name"
