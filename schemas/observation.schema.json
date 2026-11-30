@@ -108,6 +108,9 @@
           "type": "string",
           "minLength": 1
         },
+        "name": {
+          "$ref": "common.schema.json#/$defs/display_name"
+        },
         "affordance": {
           "enum": [
             "interact",
@@ -186,6 +189,9 @@
         "type": {
           "type": "string",
           "minLength": 1
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/display_name"
         },
         "position": {
           "$ref": "common.schema.json#/$defs/vec3"

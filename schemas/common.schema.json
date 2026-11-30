@@ -62,6 +62,11 @@
       ],
       "description": "How a navigation segment is traversed, from the engine's off-mesh links."
     },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The name a player reads for the thing, as the game shows it: an NPC's name (Arun), a shop's sign, an item's label. Optional. Unlike id it needn't be unique or stable across builds, and it isn't the engine's node name. A test can name the thing by it."
+    },
     "entity": {
       "type": "object",
       "properties": {
@@ -75,6 +80,9 @@
           "examples": [
             "exit"
           ]
+        },
+        "name": {
+          "$ref": "#/$defs/display_name"
         },
         "position": {
           "$ref": "#/$defs/vec3"

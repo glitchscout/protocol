@@ -1,0 +1,61 @@
+{
+  "protocol": "glitchscout/1",
+  "message_type": "OBSERVATION",
+  "id": "00000021-0000-4000-8000-000000000021",
+  "reply_to": "00000004-0000-4000-8000-000000000004",
+  "session": "s-1",
+  "tick_frame": 200,
+  "ts": 1761264000.25,
+  "payload": {
+    "interactables": [
+      {
+        "id": "npc_arun",
+        "type": "npc",
+        "name": "Arun",
+        "position": {
+          "x": 4,
+          "y": 0,
+          "z": 2
+        },
+        "distance": 3.2
+      },
+      {
+        "id": "/root/Village/Well",
+        "type": "well",
+        "name": "Old well",
+        "position": {
+          "x": 8,
+          "y": 0,
+          "z": 1
+        }
+      }
+    ],
+    "threats": [
+      {
+        "id": "/root/Village/Wolf",
+        "type": "enemy",
+        "name": "Grey wolf",
+        "position": {
+          "x": 14,
+          "y": 0,
+          "z": -2
+        }
+      }
+    ],
+    "entities": [
+      {
+        "id": "crate_1",
+        "type": "crate",
+        "name": "Supply crate",
+        "position": {
+          "x": 2,
+          "y": 0,
+          "z": 5
+        },
+        "properties": {
+          "hp": 3
+        }
+      }
+    ]
+  }
+}
