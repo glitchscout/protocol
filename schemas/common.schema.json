@@ -75,7 +75,11 @@
         },
         "type": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "What the thing is. Any type may be reported; the standard world types (examples) have a shared meaning: an exit leaves the scene for another when the player reaches it, and names that scene's id in properties.to.",
+          "examples": [
+            "exit"
+          ]
         },
         "name": {
           "$ref": "#/$defs/display_name"

@@ -26,7 +26,7 @@ using the endpoint and token it was launched with. Every JSON text frame is an e
 | `STEP` | O→E | Advance N fixed ticks in step mode |
 | `COMMAND` | O→E | Setup and debug commands, standard or game-registered |
 | `STATE_CTRL` | O→E | Reset tiers: `RELOAD_SCENE`, `SAVE` / `LOAD` a slot |
-| `QUERY` / `QUERY_REPLY` | O→E / E→O | Navigation paths and samples, raycasts, line of sight, entity search, on-screen checks |
+| `QUERY` / `QUERY_REPLY` | O→E / E→O | Navigation paths and samples, raycasts, line of sight, entity search, on-screen checks, named places |
 | `CAPTURE` | O→E | Request a screenshot or start a live-view stream, answered with binary frames |
 | `ACK` | both | Success reply for requests without a dedicated reply type |
 | `HEARTBEAT`, `ERROR`, `GOODBYE` | both | Liveness, structured errors, clean shutdown |
@@ -53,6 +53,12 @@ player can keep reporting them on `player.state_flags` too: an orchestrator read
 holding the player and wait for the hold, or advance a dialogue, before it acts. Like `legal_actions`, a
 `STATE_UPDATE` delta carries the whole list whenever it changed (`[]` when no flag is set) and leaves it out when
 it didn't.
+
+**Named places.** A game can name places in a scene that aren't things the player sees, such as a marker saying
+where the player should stand. `QUERY` kind `named_places` lists them with their positions (`params.names` narrows
+it to those names), and a game that answers it sets `manifest.supports.named_places: true`. A place with an
+entity's id is the spot to stand at for that entity. An orchestrator uses them to walk the player to a place by
+name, and to tell a name the game doesn't have from one that is out of view.
 
 **Size limits.** JSON text frames are capped at 256 KB by default (`manifest.limits.max_text_frame_bytes`).
 `OBSERVE` takes `radius`, `entity_types`, `max_n` (nearest first; for `legal_actions`, the first n in the
@@ -107,6 +113,19 @@ where the game has a name a player sees, and never the engine's node name. An SD
 [fixtures/valid/OBSERVATION/world-names.json](fixtures/valid/OBSERVATION/world-names.json) has a named NPC, threat
 and entity.
 
+## World types
+
+A thing in the game world (an observation's `entities`) can report any `type`: games are open-ended, and a type
+the protocol doesn't list is still valid. The standard world types have a shared meaning, so a tool can act on
+them in every engine (`protocol.WorldTypes` in Go):
+
+| Type | What it is | Properties |
+|---|---|---|
+| `exit` | leaves the scene for another when the player reaches it | `to`: the destination scene's id, the name a `load_scene` command takes |
+
+A locator matches an exit by its destination as `type=exit prop.to='tutorial_stealth'`.
+[fixtures/valid/OBSERVATION/exit.json](fixtures/valid/OBSERVATION/exit.json) reports one.
+
 ## Binary frames
 
 Screenshots and live-view frames are WebSocket binary messages: a 64-byte little-endian header plus
@@ -148,6 +167,8 @@ rather than over the network.
 
 `protocol.UITypes` lists the standard UI element types, with a constant for each (`protocol.UIButton`, …)
 and `protocol.UIInteractiveTypes` for the ones a player operates.
+`protocol.WorldTypes` lists the standard world types (`protocol.WorldExit`, …), and `protocol.ExitTo` is the property
+an exit names its destination by.
 
 `protocol.Compiler(protocol.FS)` returns a `santhosh-tekuri/jsonschema` compiler with every schema registered.
 
