@@ -329,6 +329,28 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "locators": {
+          "type": "array",
+          "description": "The locators the step's English phrases stand for, in order: the button \"Start\" is type=button text='Start'. A step that writes its locators, or names nothing, has none.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "phrase": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "phrase",
+              "locator"
+            ],
+            "additionalProperties": false
+          }
         }
       },
       "required": [
