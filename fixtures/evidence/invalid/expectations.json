@@ -24,6 +24,7 @@
     "run/models_bad_mode.json": "/models/mode",
     "result/bad_failure_kind.json": "/failure/kind",
     "result/empty_candidate.json": "/failure/candidates/0",
-    "result/empty_phrase_locator.json": "/steps/1/locators/0/locator"
+    "result/empty_phrase_locator.json": "/steps/1/locators/0/locator",
+    "result/empty_suggestion.json": "/failure/suggestions/0"
   }
 }

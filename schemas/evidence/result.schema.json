@@ -171,6 +171,15 @@
             "minLength": 1
           },
           "maxItems": 20
+        },
+        "suggestions": {
+          "type": "array",
+          "description": "For a test failure: steps that would likely fix it, each written out as it would appear in the scenario, best first. Absent when nothing was close enough to suggest.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxItems": 8
         }
       },
       "required": [
